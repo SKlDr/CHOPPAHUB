@@ -162,6 +162,8 @@ local function load()
 	end
 end
 
+load()
+
 local dragging = false
 local dragOffset = Vector2.zero
 
@@ -187,3 +189,4 @@ RunService.RenderStepped:Connect(function()
 		background.Position = UDim2.new(0, newPos.X, 0, newPos.Y)
 	end
 end)
+
