@@ -104,11 +104,11 @@ UIListLayout.Padding = UDim.new(0, 15)
 
 local selections = {}
 
-local function CreateTab(name,s_color,o_color)
+local function CreateTab(name, s_color, o_color)
 	local element = Instance.new("TextButton")
 	element.Name = name
 	element.Parent = Holder
-	element.BackgroundColor3 = Color3.fromRGB(16, 16, 16)
+	element.BackgroundColor3 = o_color
 	element.BorderSizePixel = 0
 	element.Font = Enum.Font.SourceSans
 	element.TextSize = 14
@@ -128,27 +128,68 @@ local function CreateTab(name,s_color,o_color)
 	uiStroke.Transparency = 0.64
 
 	local toggled = false
+	selections[element.Name] = element
+
 	element.Activated:Connect(function()
 		toggled = not toggled
 		if toggled then
-			element.BackgroundColor3 = s_color
-			for _, i in ipairs(selections) do
-				if not element.Name then
-					local current_sel = background.Main_Holder.Holder.i
-					current_sel.BackgroundColor3 = o_color
-                else
-                    --logic for when i need to show only the selected tab children
-                end    
+			for _, btn in pairs(selections) do
+				if btn ~= element then
+					btn.BackgroundColor3 = o_color
+				end
 			end
+			element.BackgroundColor3 = s_color
 		else
 			element.BackgroundColor3 = o_color
 		end
 	end)
-
-	table.insert(selections, element)
 end
 
 local function CreateChild(name, parent)
+	local _1 = Instance.new("Frame")
+	local UIGridLayout = Instance.new("UIGridLayout")
+	local Frame = Instance.new("Frame")
+	local UICorner = Instance.new("UICorner")
+	local UIPadding = Instance.new("UIPadding")
+	local UIListLayout = Instance.new("UIListLayout")
+
+	_1.Name = name
+	_1.Parent = choppa
+	_1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	_1.BackgroundTransparency = 1.000
+	_1.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	_1.BorderSizePixel = 0
+	_1.Position = UDim2.new(0.0114069832, 0, 0.0201815721, 0)
+	_1.Size = UDim2.new(0.988593042, 0, 0.962519348, 0)
+
+	UIGridLayout.Parent = _1
+	UIGridLayout.FillDirection = Enum.FillDirection.Vertical
+	UIGridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	UIGridLayout.CellSize = UDim2.new(0, 255, 0, 333)
+	UIGridLayout.FillDirectionMaxCells = 1
+
+	Frame.Parent = _1
+	Frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	Frame.BackgroundTransparency = 0.050
+	Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	Frame.BorderSizePixel = 0
+	Frame.Position = UDim2.new(0.0104600228, 0, 0, 0)
+	Frame.Size = UDim2.new(0.484787166, 0, 0.371428192, 0)
+
+	UICorner.CornerRadius = UDim.new(0, 4)
+	UICorner.Parent = Frame
+
+	UIPadding.Parent = Frame
+	UIPadding.PaddingBottom = UDim.new(0, 1)
+	UIPadding.PaddingLeft = UDim.new(0.0399999991, 0)
+	UIPadding.PaddingRight = UDim.new(-0.200000003, 0)
+	UIPadding.PaddingTop = UDim.new(0.0199999996, 1)
+
+	UIListLayout.Parent = Frame
+	UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	UIListLayout.Padding = UDim.new(0.0250000004, 0)
+
+	table.insert(selections, tostring(name))
 end
 
 local function load()
@@ -159,9 +200,9 @@ local function load()
 		if i <= 0.5 then
 			glow.ImageTransparency = i
 		end
+		RunService.RenderStepped:Wait()
 	end
 end
-
 load()
 
 local dragging = false
@@ -189,4 +230,3 @@ RunService.RenderStepped:Connect(function()
 		background.Position = UDim2.new(0, newPos.X, 0, newPos.Y)
 	end
 end)
-
